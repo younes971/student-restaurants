@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Opiskelijaravintolat</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4CAF50">
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+<script
+  src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+</head>
+<body>
+  <header>
+  <h1>Opiskelijaravintolat</h1>
+  <button id="themeToggle">Vaihda teema</button>
+</header>
+
+  <!-- KIRJAUTUMINEN / REKISTERÖINTI -->
+
+  <aside id="auth">
+
+    <!-- Käyttäjän tietojen päivitys -->
+
+<div id="profile" style="display:none;">
+  <h2>Omat tiedot</h2>
+  <form id="updateProfileForm">
+    <input type="email" id="updateEmail" placeholder="Sähköposti" required>
+    <input type="password" id="updatePassword" placeholder="Salasana" required>
+
+    <!-- Profiilikuva -->
+
+    <label for="updateAvatar">Profiilikuva:</label>
+    <input type="file" id="updateAvatar" accept="image/*">
+    <img id="avatarPreview" src="" alt="Profiilikuva" style="display:none; width:100px; height:100px; border-radius:50%; margin-top:10px;">
+    <button type="submit">Päivitä tiedot</button>
+  </form>
+  <div id="updateMessage"></div>
+</div>
+    <h2>Rekisteröidy / Kirjaudu</h2>
+
+<!-- Rekisteröinti -->
+
+    <form id="registerForm">
+      <h3>Rekisteröidy</h3>
+      <input type="email" id="regEmail" placeholder="Sähköposti" required>
+      <input type="password" id="regPassword" placeholder="Salasana" required>
+      <button type="submit">Rekisteröidy</button>
+    </form>
+
+<!-- Kirjautuminen -->
+
+    <form id="loginForm">
+      <h3>Kirjaudu</h3>
+      <input type="email" id="loginEmail" placeholder="Sähköposti" required>
+      <input type="password" id="loginPassword" placeholder="Salasana" required>
+      <button type="submit">Kirjaudu</button>
+    </form>
+
+<!-- Käyttäjäviestit -->
+
+    <div id="userMessage"></div>
+  </aside>
+
+  <!-- RUOKALISTAN NAPIT -->
+
+  <div id="menuButtons">
+  <button id="dayMenuBtn">Päivän ruokalista</button>
+  <button id="weekMenuBtn">Viikon ruokalista</button>
+</div>
+
+<!-- Kaupungin suodatin -->
+
+<div>
+  <label for="cityFilter">Suodata kaupungin mukaan:</label>
+  <select id="cityFilter">
+    <option value="all">Kaikki</option>
+  </select>
+  <label for="providerFilter">Suodata palveluntarjoajan mukaan:</label>
+<select id="providerFilter">
+  <option value="all">Kaikki</option>
+</select>
+</div>
+
+<!-- Ravintolalista -->
+
+ <main>
+  <div id="restaurantList">Ladataan ravintoloita...</div>
+ </main>
+
+  <!-- Kartta -->
+
+   <section id="mapSection">
+<h2>Kartta</h2>
+<div id="map" style="height: 400px; width: 100%; border-radius: 10px; margin-top: 10px;"></div>
+   </section>
+  <script type="module" src="main.js"></script>
+  <footer>
+  <p>&copy; 2025 Opiskelijaravintolat</p>
+</footer>
+
+</body>
+</html>
